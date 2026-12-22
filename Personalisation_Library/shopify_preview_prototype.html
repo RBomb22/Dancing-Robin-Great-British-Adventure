@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dancing Robin Books — Personalise Your Great British Adventure</title>
+  <style>
+    :root {
+      --cream: #faf6ee;
+      --paper: #fffdf8;
+      --ink: #2b241d;
+      --muted: #6b6054;
+      --border: #e4dac8;
+      --mustard: #d99b26;
+      --teal: #1d6b73;
+      --robin: #c84b31;
+      --sage: #e9f2ee;
+      --navy: #1d3647;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .topbar {
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-dot {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--robin); color: #fff;
+      display: grid; place-items: center;
+      font-weight: 700; font-family: system-ui, sans-serif; font-size: 0.95rem;
+    }
+    .brand h1 { margin: 0; font-size: 1.25rem; }
+    .brand small { display: block; font-family: system-ui, sans-serif; color: var(--muted); font-size: 0.78rem; }
+    .pill {
+      font-family: system-ui, sans-serif; font-size: 0.78rem; font-weight: 600;
+      background: var(--sage); color: var(--teal);
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .container {
+      max-width: 1320px;
+      margin: 22px auto;
+      padding: 0 20px 44px;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 980px) { .container { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 6px 24px rgba(43, 36, 29, 0.05);
+    }
+    .step-label {
+      font-family: system-ui, sans-serif;
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--teal); margin-bottom: 5px;
+    }
+    .field { margin-bottom: 18px; }
+    .field label {
+      display: block; font-family: system-ui, sans-serif;
+      font-size: 0.88rem; font-weight: 600; margin-bottom: 6px;
+    }
+    input[type="text"], textarea {
+      width: 100%; padding: 10px 12px;
+      border: 1.5px solid #d5cab6; border-radius: 8px;
+      font-size: 0.96rem; font-family: Georgia, serif; background: #fff;
+    }
+    textarea { resize: vertical; min-height: 58px; font-size: 0.88rem; }
+    input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--teal); }
+
+    .variant-grid { display: grid; grid-template-columns: 1fr; gap: 7px; }
+    .variant-btn {
+      display: flex; align-items: center; gap: 11px;
+      width: 100%; text-align: left;
+      padding: 9px 11px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: #fff;
+      cursor: pointer; font-family: system-ui, sans-serif;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .variant-btn:hover { border-color: var(--teal); background: #f8fbfb; }
+    .variant-btn.active { border-color: var(--teal); background: var(--sage); box-shadow: 0 0 0 2px rgba(29,107,115,0.14); }
+    .swatch {
+      width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+      border: 2px solid #fff; box-shadow: 0 0 0 1.5px rgba(0,0,0,0.15);
+      display: grid; place-items: center; font-size: 0.82rem;
+    }
+    .v-title { font-weight: 600; font-size: 0.86rem; color: var(--ink); }
+    .v-desc { font-size: 0.74rem; color: var(--muted); }
+
+    .btn-primary {
+      width: 100%; padding: 13px 16px; border: none; border-radius: 10px;
+      background: var(--robin); color: #fff;
+      font-family: system-ui, sans-serif; font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; margin-top: 6px;
+    }
+    .btn-primary:hover { background: #b13e26; }
+
+    /* Flipper Header */
+    .preview-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .book-title { margin: 0; font-size: 1.35rem; color: var(--ink); }
+    .book-title span { color: var(--robin); }
+
+    .controls-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: system-ui, sans-serif; }
+    .tab-btn {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: #fff; color: var(--ink); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .tab-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Main Stage */
+    .stage-wrap {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      border-radius: 12px; overflow: hidden; background: #eee7d8;
+      border: 1px solid var(--border);
+      box-shadow: inset 0 0 24px rgba(0,0,0,0.06);
+    }
+    .spread-img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.35s ease;
+      transform-origin: 84.5% 59.5%;
+    }
+    .stage-wrap.zoomed .spread-img { transform: scale(4.2); }
+
+    .gutter-guide {
+      position: absolute; top: 0; bottom: 0; left: 48%; width: 4%;
+      background: rgba(200, 75, 49, 0.16);
+      border-left: 1px dashed rgba(200,75,49,0.7);
+      border-right: 1px dashed rgba(200,75,49,0.7);
+      pointer-events: none; display: none;
+    }
+    .bbox-guide {
+      position: absolute; border: 2px solid var(--mustard); background: rgba(217, 155, 38, 0.15);
+      pointer-events: none; display: none;
+    }
+    .stage-wrap.show-guides .gutter-guide,
+    .stage-wrap.show-guides .bbox-guide { display: block; }
+
+    /* Hardback Cover Mockup inside 16:9 Stage */
+    .cover-scene {
+      position: absolute; inset: 0; display: none;
+      background: radial-gradient(circle at 30% 25%, #fffaf0, #e6dcc8);
+      align-items: center; justify-content: center; gap: 36px; padding: 24px;
+    }
+    .cover-scene.visible { display: flex; }
+    .hardback-book {
+      width: min(44%, 340px); aspect-ratio: 1 / 1;
+      border-radius: 4px 14px 14px 4px;
+      background: linear-gradient(160deg, #1d5b63 0%, #153e47 100%);
+      box-shadow: -8px 14px 28px rgba(25, 20, 15, 0.28), inset 10px 0 14px rgba(0,0,0,0.22);
+      padding: 20px 20px 18px 26px;
+      color: #fffaf0;
+      display: flex; flex-direction: column; justify-content: space-between;
+      text-align: center; position: relative; overflow: hidden;
+      border: 2px solid #d9b15f;
+    }
+    .cover-badge {
+      font-family: system-ui, sans-serif; font-size: 0.65rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: #f2cf7e; font-weight: 700;
+    }
+    .cover-title {
+      margin: 4px 0 2px; font-size: clamp(1.15rem, 2.2vw, 1.55rem); line-height: 1.15;
+    }
+    .cover-title .gold { color: #ffd97d; }
+    .cover-sub { font-size: 0.82rem; color: #d8ece8; font-style: italic; margin: 0; }
+    .cover-window {
+      width: 122px; height: 122px; margin: 8px auto;
+      border-radius: 50%; overflow: hidden;
+      border: 3px solid #f2cf7e; box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+      background: #f5efe2;
+    }
+    .cover-window img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cover-footer { font-family: system-ui, sans-serif; font-size: 0.68rem; color: #cde2de; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .dedication-card {
+      width: min(44%, 340px); aspect-ratio: 1 / 1;
+      background: #fffdf7; border: 1px solid #dfd3bd; border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(43,36,29,0.08);
+      padding: 26px 22px; display: flex; flex-direction: column; justify-content: center; text-align: center;
+    }
+    .dedication-card h3 { margin: 0 0 10px; color: var(--teal); font-size: 1.05rem; }
+    .dedication-msg { font-style: italic; font-size: 0.95rem; color: var(--ink); margin: 0 0 16px; }
+    .dedication-meta { font-family: system-ui, sans-serif; font-size: 0.76rem; color: var(--muted); }
+
+    /* Page Flipper Bar */
+    .flipper-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+      font-family: system-ui, sans-serif;
+    }
+    .page-pills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .page-pill {
+      padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; font-size: 0.78rem; font-weight: 600; color: var(--muted); cursor: pointer;
+    }
+    .page-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .loupe-row {
+      margin-top: 14px; display: grid; grid-template-columns: 150px 1fr; gap: 16px;
+      align-items: center; background: #f6f1e6; padding: 14px; border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 600px) { .loupe-row { grid-template-columns: 1fr; } }
+    .loupe-box {
+      width: 150px; height: 150px; border-radius: 10px; overflow: hidden;
+      border: 2px solid var(--teal); background: #fff;
+    }
+    .loupe-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .loupe-copy h3 { margin: 0 0 5px; font-size: 0.98rem; }
+    .loupe-copy p { margin: 0; font-family: system-ui, sans-serif; font-size: 0.83rem; color: var(--muted); }
+
+    .order-modal {
+      margin-top: 12px; padding: 12px; border-radius: 8px;
+      background: #1f2926; color: #dff5ec;
+      font-family: ui-monospace, Consolas, monospace; font-size: 0.76rem;
+      white-space: pre-wrap; display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot">DR</div>
+      <div>
+        <h1>Dancing Robin Books</h1>
+        <small>Interactive Storefront Customiser &bull; <em>Where's [Name]? The Great British Adventure</em></small>
+      </div>
+    </div>
+    <span class="pill">Instant Preview &bull; Zero AI Calls at Checkout</span>
+  </header>
+
+  <main class="container">
+    <aside class="card">
+      <div class="field">
+        <div class="step-label">Step 1 &mdash; Child's Name</div>
+        <label for="childName">First Name</label>
+        <input id="childName" type="text" value="Oliver" maxlength="20" placeholder="e.g. Oliver, Maya, Leo..." />
+      </div>
+
+      <div class="field">
+        <div class="step-label">Step 2 &mdash; Character Appearance</div>
+        <label>Choose Your Child's Look</label>
+        <div class="variant-grid" id="variantGrid"></div>
+      </div>
+
+      <div class="field">
+        <div class="step-label">Step 3 &mdash; Dedication Message</div>
+        <label for="dedicationInput">Inside Cover Note (Optional)</label>
+        <textarea id="dedicationInput">For Oliver — happy hunting across Britain! Love from Mum & Dad x</textarea>
+      </div>
+
+      <div class="field" style="font-family: system-ui, sans-serif; font-size: 0.82rem; margin-bottom: 10px;">
+        <label style="display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer;">
+          <input id="showGuides" type="checkbox" />
+          Show print gutter &amp; personalisation zone
+        </label>
+      </div>
+
+      <button class="btn-primary" id="approveBtn">Approve Personalisation &amp; Add to Basket (£29.99)</button>
+      <div class="order-modal" id="orderPayload"></div>
+    </aside>
+
+    <section class="card">
+      <div class="preview-header">
+        <h2 class="book-title" id="pageTitle">Cover &amp; Dedication &mdash; <span>Where's Oliver?</span></h2>
+        <div class="controls-right">
+          <button class="tab-btn active" id="btnFull">Full View</button>
+          <button class="tab-btn" id="btnZoom">Zoom to Child</button>
+        </div>
+      </div>
+
+      <div class="stage-wrap" id="stageWrap">
+        <!-- Cover + Dedication View -->
+        <div class="cover-scene visible" id="coverScene">
+          <div class="hardback-book">
+            <div class="cover-badge">Dancing Robin Books</div>
+            <div>
+              <h3 class="cover-title">Where's <span class="gold" id="coverName">Oliver</span>?</h3>
+              <p class="cover-sub">The Great British Adventure</p>
+            </div>
+            <div class="cover-window">
+              <img id="coverAvatar" src="../Spread_06_Dover/variants/zoom_v01_reference_child.png" alt="Selected character portrait" />
+            </div>
+            <div class="cover-footer">280 &times; 280 mm Square Hardback</div>
+          </div>
+
+          <div class="dedication-card">
+            <h3>This adventure belongs to <span id="dedicName">Oliver</span></h3>
+            <p class="dedication-msg" id="dedicText">For Oliver — happy hunting across Britain! Love from Mum &amp; Dad x</p>
+            <div class="dedication-meta">
+              Selected look: <strong id="dedicVariant">Reference Child</strong><br/>
+              Signature outfit: Mustard Robin Jumper, Teal Trousers &amp; Red Trainers
+            </div>
+          </div>
+        </div>
+
+        <!-- Spread Image View -->
+        <img class="spread-img" id="spreadImg" src="../Spread_06_Dover/composited_v01_reference_child.png" alt="Book Spread Preview" style="display:none;" />
+        <div class="gutter-guide" title="Central Binding Gutter (48%-52%)"></div>
+        <div class="bbox-guide" id="bboxGuide"></div>
+      </div>
+
+      <div class="flipper-bar">
+        <button class="tab-btn" id="prevPage">&larr; Previous</button>
+        <div class="page-pills" id="pagePills"></div>
+        <button class="tab-btn" id="nextPage">Next &rarr;</button>
+      </div>
+
+      <div class="loupe-row">
+        <div class="loupe-box">
+          <img id="loupeImg" src="../Spread_06_Dover/variants/zoom_v01_reference_child.png" alt="Close-up preview of personalised child" />
+        </div>
+        <div class="loupe-copy">
+          <h3 id="loupeHeading">Character Preview &mdash; Reference Child</h3>
+          <p id="loupeDesc">
+            Flip through the Cover and spreads below! On <strong>Spread 06 (Dover)</strong>, all 5 child appearances swap instantaneously with <strong>0 changed background pixels</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const VARIANTS = [
+      {
+        id: "v01_reference_child",
+        title: "Reference Child",
+        desc: "Light-medium skin, messy chestnut-brown hair",
+        swatch: "linear-gradient(135deg, #d8a982 50%, #6b4423 50%)",
+        icon: "",
+        dover: "../Spread_06_Dover/composited_v01_reference_child.png",
+        zoom: "../Spread_06_Dover/variants/zoom_v01_reference_child.png"
+      },
+      {
+        id: "v02_fair_straight_blonde",
+        title: "Fair & Straight Blonde",
+        desc: "Fair skin, golden-blonde hair with fringe",
+        swatch: "linear-gradient(135deg, #f3d2b8 50%, #e0b85c 50%)",
+        icon: "",
+        dover: "../Spread_06_Dover/composited_v02_fair_straight_blonde.png",
+        zoom: "../Spread_06_Dover/variants/zoom_v02_fair_straight_blonde.png"
+      },
+      {
+        id: "v03_dark_coily_black",
+        title: "Dark & Coily Black",
+        desc: "Deep dark-brown skin, coily black afro puffs",
+        swatch: "linear-gradient(135deg, #6e4228 50%, #1d1917 50%)",
+        icon: "",
+        dover: "../Spread_06_Dover/composited_v03_dark_coily_black.png",
+        zoom: "../Spread_06_Dover/variants/zoom_v03_dark_coily_black.png"
+      },
+      {
+        id: "v04_medium_dark_wavy",
+        title: "Medium & Dark Wavy",
+        desc: "Warm olive-brown skin, thick dark wavy hair",
+        swatch: "linear-gradient(135deg, #b8825a 50%, #2c2018 50%)",
+        icon: "",
+        dover: "../Spread_06_Dover/composited_v04_medium_dark_wavy.png",
+        zoom: "../Spread_06_Dover/variants/zoom_v04_medium_dark_wavy.png"
+      },
+      {
+        id: "v05_glasses_variant",
+        title: "Curly Auburn & Glasses",
+        desc: "Light-medium skin, curly auburn hair, round spectacles",
+        swatch: "linear-gradient(135deg, #e5b895 50%, #a84824 50%)",
+        icon: "&#128083;",
+        dover: "../Spread_06_Dover/composited_v05_glasses_variant.png",
+        zoom: "../Spread_06_Dover/variants/zoom_v05_glasses_variant.png"
+      }
+    ];
+
+    const PAGES = [
+      {
+        id: "cover",
+        short: "Cover",
+        title: (n) => `Cover & Dedication — <span>Where's ${n}?</span>`,
+        type: "cover",
+        canZoom: false,
+        note: "Personalised hardback front cover & dedication page update live as you type."
+      },
+      {
+        id: "dover",
+        short: "06. Dover (Live Swap)",
+        title: (n) => `Spread 06: The White Cliffs of Dover — <span>Find ${n}!</span>`,
+        type: "spread",
+        liveSwap: true,
+        canZoom: true,
+        bbox: { left: "83.26%", top: "56.48%", width: "3.72%", height: "8.20%" },
+        note: "LIVE 5-VARIANT SWAP: Click any character on the left to swap instantly (verified 0 changed background pixels outside the character zone)."
+      },
+      {
+        id: "stonehenge",
+        short: "07. Stonehenge",
+        title: (n) => `Spread 07: The Mystery of Stonehenge — <span>Clean Master</span>`,
+        type: "spread",
+        src: "../Spread_07_Stonehenge/clean_master.png",
+        canZoom: false,
+        bbox: { left: "69.5%", top: "56.0%", width: "4.2%", height: "8.0%" },
+        note: "Clean Master (100% recurring cast complete). Yellow guide box marks the reserved grassy slot beside the archaeological dig for Session 2 variants."
+      },
+      {
+        id: "castle",
+        short: "08. Welsh Castle",
+        title: (n) => `Spread 08: A Knight to Remember — <span>Clean Master</span>`,
+        type: "spread",
+        src: "../Spread_08_Welsh_Castle/clean_master.png",
+        canZoom: false,
+        bbox: { left: "29.0%", top: "48.0%", width: "4.2%", height: "8.0%" },
+        note: "Clean Master. Yellow guide box marks the reserved cobbled courtyard slot beside the stone-stuck medieval sword for Session 2 variants."
+      }
+    ];
+
+    let selectedVariant = VARIANTS[0];
+    let pageIdx = 0;
+
+    const grid = document.getElementById("variantGrid");
+    const nameInput = document.getElementById("childName");
+    const dedicationInput = document.getElementById("dedicationInput");
+    const pageTitle = document.getElementById("pageTitle");
+    const coverScene = document.getElementById("coverScene");
+    const coverName = document.getElementById("coverName");
+    const dedicName = document.getElementById("dedicName");
+    const dedicText = document.getElementById("dedicText");
+    const dedicVariant = document.getElementById("dedicVariant");
+    const coverAvatar = document.getElementById("coverAvatar");
+    const spreadImg = document.getElementById("spreadImg");
+    const bboxGuide = document.getElementById("bboxGuide");
+    const loupeImg = document.getElementById("loupeImg");
+    const loupeHeading = document.getElementById("loupeHeading");
+    const loupeDesc = document.getElementById("loupeDesc");
+    const stageWrap = document.getElementById("stageWrap");
+    const btnFull = document.getElementById("btnFull");
+    const btnZoom = document.getElementById("btnZoom");
+    const prevPage = document.getElementById("prevPage");
+    const nextPage = document.getElementById("nextPage");
+    const pagePills = document.getElementById("pagePills");
+    const showGuides = document.getElementById("showGuides");
+    const approveBtn = document.getElementById("approveBtn");
+    const orderPayload = document.getElementById("orderPayload");
+
+    function renderVariantButtons() {
+      grid.innerHTML = "";
+      VARIANTS.forEach(v => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "variant-btn" + (v.id === selectedVariant.id ? " active" : "");
+        b.innerHTML = `
+          <span class="swatch" style="background:${v.swatch}">${v.icon}</span>
+          <div>
+            <div class="v-title">${v.title}</div>
+            <div class="v-desc">${v.desc}</div>
+          </div>
+        `;
+        b.onclick = () => { selectedVariant = v; updateUI(); };
+        grid.appendChild(b);
+      });
+    }
+
+    function renderPagePills() {
+      pagePills.innerHTML = "";
+      PAGES.forEach((p, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "page-pill" + (idx === pageIdx ? " active" : "");
+        btn.textContent = p.short;
+        btn.onclick = () => { pageIdx = idx; setZoom(false); updateUI(); };
+        pagePills.appendChild(btn);
+      });
+      prevPage.disabled = pageIdx === 0;
+      nextPage.disabled = pageIdx === PAGES.length - 1;
+    }
+
+    function setZoom(on) {
+      stageWrap.classList.toggle("zoomed", on);
+      btnZoom.classList.toggle("active", on);
+      btnFull.classList.toggle("active", !on);
+    }
+
+    function updateUI() {
+      const name = (nameInput.value || "Your Child").trim();
+      const page = PAGES[pageIdx];
+
+      pageTitle.innerHTML = page.title(name);
+      coverName.textContent = name;
+      dedicName.textContent = name;
+      dedicText.textContent = dedicationInput.value || `For ${name} — happy hunting across Britain!`;
+      dedicVariant.textContent = selectedVariant.title;
+      coverAvatar.src = selectedVariant.zoom;
+      loupeImg.src = selectedVariant.zoom;
+      loupeHeading.textContent = `Selected Character — ${selectedVariant.title}`;
+      loupeDesc.textContent = page.note;
+
+      if (page.type === "cover") {
+        coverScene.classList.add("visible");
+        spreadImg.style.display = "none";
+        btnZoom.disabled = true;
+        setZoom(false);
+      } else {
+        coverScene.classList.remove("visible");
+        spreadImg.style.display = "block";
+        spreadImg.src = page.liveSwap ? selectedVariant.dover : page.src;
+        btnZoom.disabled = !page.canZoom;
+        if (!page.canZoom) setZoom(false);
+        if (page.bbox) {
+          bboxGuide.style.left = page.bbox.left;
+          bboxGuide.style.top = page.bbox.top;
+          bboxGuide.style.width = page.bbox.width;
+          bboxGuide.style.height = page.bbox.height;
+        }
+      }
+
+      renderVariantButtons();
+      renderPagePills();
+    }
+
+    nameInput.addEventListener("input", updateUI);
+    dedicationInput.addEventListener("input", updateUI);
+    btnFull.onclick = () => setZoom(false);
+    btnZoom.onclick = () => { if (!btnZoom.disabled) setZoom(true); };
+    prevPage.onclick = () => { if (pageIdx > 0) { pageIdx--; setZoom(false); updateUI(); } };
+    nextPage.onclick = () => { if (pageIdx < PAGES.length - 1) { pageIdx++; setZoom(false); updateUI(); } };
+    showGuides.onchange = () => stageWrap.classList.toggle("show-guides", showGuides.checked);
+
+    approveBtn.onclick = () => {
+      const name = (nameInput.value || "Your Child").trim();
+      const payload = {
+        product: "Where's " + name + "? — The Great British Adventure (Hardback)",
+        shopify_line_item_properties: {
+          child_name: name,
+          character_variant_id: selectedVariant.id,
+          dedication: dedicationInput.value.trim(),
+          personalisation_approved: true
+        },
+        pod_pipeline: {
+          generative_ai_calls_required: 0,
+          compositing_mode: "deterministic_300ppi_layer_merge",
+          spreads_included: ["Cover", "Spread_06_Dover", "Spread_07_Stonehenge", "Spread_08_Welsh_Castle"]
+        }
+      };
+      orderPayload.style.display = "block";
+      orderPayload.textContent = "Shopify Checkout Payload (Ready for Automated 300 ppi PDF):\n" + JSON.stringify(payload, null, 2);
+    };
+
+    updateUI();
+  </script>
+</body>
+</html>

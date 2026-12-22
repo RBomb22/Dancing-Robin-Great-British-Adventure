@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "signature_outfit": {
+    "top": "mustard-yellow knitted jumper with small embroidered robin on chest",
+    "bottoms": "teal trousers",
+    "footwear": "red trainers"
+  },
+  "phase_3_demonstration_variants": [
+    {
+      "id": "v01_reference_child",
+      "label": "Reference Child (Light-Medium Skin, Brown Hair)",
+      "skin_tone_group": "light_medium",
+      "hair_style": "short_messy_wavy",
+      "hair_colour": "warm_chestnut_brown",
+      "glasses": false
+    },
+    {
+      "id": "v02_fair_straight_blonde",
+      "label": "Fair Skin, Straight Blonde Hair",
+      "skin_tone_group": "fair",
+      "hair_style": "straight_shoulder_length_with_fringe",
+      "hair_colour": "golden_blonde",
+      "glasses": false
+    },
+    {
+      "id": "v03_dark_coily_black",
+      "label": "Dark Skin, Coily Black Hair",
+      "skin_tone_group": "dark",
+      "hair_style": "afro_coily_puffs",
+      "hair_colour": "black",
+      "glasses": false
+    },
+    {
+      "id": "v04_medium_dark_wavy",
+      "label": "Medium Skin, Dark Wavy Hair",
+      "skin_tone_group": "medium",
+      "hair_style": "medium_wavy_dark_brown",
+      "hair_colour": "dark_brown",
+      "glasses": false
+    },
+    {
+      "id": "v05_glasses_variant",
+      "label": "Child with Round Glasses (Light-Medium Skin, Auburn Curly Hair)",
+      "skin_tone_group": "light_medium",
+      "hair_style": "curly_bob",
+      "hair_colour": "auburn_ginger",
+      "glasses": true,
+      "glasses_style": "round_tortoiseshell_spectacles"
+    }
+  ],
+  "planned_core_library_target": {
+    "skin_tone_groups": ["fair_light", "medium_olive_brown", "deep_dark"],
+    "hairstyles_per_group": 5,
+    "core_variants": 15,
+    "optional_modifiers": ["glasses"]
+  }
+}

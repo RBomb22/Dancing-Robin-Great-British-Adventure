@@ -1,0 +1,65 @@
+{
+  "spread_id": "Spread_06_Dover",
+  "title": "The White Cliffs of Dover",
+  "master_image": "clean_master.png",
+  "canvas_width": 1344,
+  "canvas_height": 756,
+  "safe_zone_checks": {
+    "central_gutter_range_px": [645, 699],
+    "outer_trim_margin_px": 40,
+    "protagonist_clears_gutter": true,
+    "protagonist_clears_trim": true,
+    "protagonist_height_pct_of_spread": 5.8
+  },
+  "protagonist_bbox": {
+    "x": 1119,
+    "y": 427,
+    "width": 50,
+    "height": 62,
+    "feather_px": 5
+  },
+  "programmatic_pixel_diff_verification": {
+    "total_image_pixels": 1016064,
+    "outside_bbox_pixels": 1012964,
+    "outside_bbox_changed_pixels": 0,
+    "max_outside_rgb_delta": 0,
+    "verified_at": "2026-12-22"
+  },
+  "variants": [
+    {
+      "id": "v01_reference_child",
+      "label": "Reference Child (Light-Medium Skin, Messy Brown Hair)",
+      "composited_spread": "composited_v01_reference_child.png",
+      "rgba_asset": "variants/v01_reference_child_rgba.png",
+      "outside_bbox_changed_pixels": 0
+    },
+    {
+      "id": "v02_fair_straight_blonde",
+      "label": "Fair Skin, Straight Blonde Hair",
+      "composited_spread": "composited_v02_fair_straight_blonde.png",
+      "rgba_asset": "variants/v02_fair_straight_blonde_rgba.png",
+      "outside_bbox_changed_pixels": 0
+    },
+    {
+      "id": "v03_dark_coily_black",
+      "label": "Dark Skin, Coily Black Hair (Afro Puffs)",
+      "composited_spread": "composited_v03_dark_coily_black.png",
+      "rgba_asset": "variants/v03_dark_coily_black_rgba.png",
+      "outside_bbox_changed_pixels": 0
+    },
+    {
+      "id": "v04_medium_dark_wavy",
+      "label": "Medium Skin, Dark Wavy Hair",
+      "composited_spread": "composited_v04_medium_dark_wavy.png",
+      "rgba_asset": "variants/v04_medium_dark_wavy_rgba.png",
+      "outside_bbox_changed_pixels": 0
+    },
+    {
+      "id": "v05_glasses_variant",
+      "label": "Child with Round Glasses (Curly Auburn Hair)",
+      "composited_spread": "composited_v05_glasses_variant.png",
+      "rgba_asset": "variants/v05_glasses_variant_rgba.png",
+      "outside_bbox_changed_pixels": 0
+    }
+  ]
+}
